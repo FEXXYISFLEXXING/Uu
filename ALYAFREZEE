@@ -1,0 +1,105 @@
+-- ALYA FREEZE | MM2 PINK EDITION
+-- Visual-only loading screen
+
+local Players = game:GetService("Players")
+local TweenService = game:GetService("TweenService")
+
+local player = Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "AlyaFreeze"
+gui.IgnoreGuiInset = true
+gui.ResetOnSpawn = false
+gui.Parent = player:WaitForChild("PlayerGui")
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(1, 0, 1, 0)
+frame.BackgroundColor3 = Color3.fromRGB(15, 5, 17)
+frame.Parent = gui
+
+local title = Instance.new("TextLabel")
+title.Size = UDim2.new(1, 0, 0, 65)
+title.Position = UDim2.new(0, 0, 0.22, 0)
+title.BackgroundTransparency = 1
+title.Text = "ALYA FREEZE"
+title.TextColor3 = Color3.fromRGB(255, 90, 190)
+title.TextScaled = true
+title.Font = Enum.Font.GothamBlack
+title.Parent = frame
+
+local subtitle = Instance.new("TextLabel")
+subtitle.Size = UDim2.new(1, 0, 0, 30)
+subtitle.Position = UDim2.new(0, 0, 0.32, 0)
+subtitle.BackgroundTransparency = 1
+subtitle.Text = "MM2 • PINK EDITION"
+subtitle.TextColor3 = Color3.fromRGB(255, 190, 230)
+subtitle.TextScaled = true
+subtitle.Font = Enum.Font.Gotham
+subtitle.Parent = frame
+
+-- Alya picture (replace with your image asset ID)
+local avatar = Instance.new("ImageLabel")
+avatar.Size = UDim2.fromOffset(110, 110)
+avatar.Position = UDim2.new(0.5, -55, 0.40, 0)
+avatar.BackgroundColor3 = Color3.fromRGB(255, 70, 170)
+avatar.Image = "rbxassetid://0"
+avatar.Parent = frame
+
+local corner = Instance.new("UICorner")
+corner.CornerRadius = UDim.new(1, 0)
+corner.Parent = avatar
+
+local percent = Instance.new("TextLabel")
+percent.Size = UDim2.new(1, 0, 0, 45)
+percent.Position = UDim2.new(0, 0, 0.65, 0)
+percent.BackgroundTransparency = 1
+percent.Text = "98%"
+percent.TextColor3 = Color3.fromRGB(255, 100, 200)
+percent.TextScaled = true
+percent.Font = Enum.Font.GothamBlack
+percent.Parent = frame
+
+local status = Instance.new("TextLabel")
+status.Size = UDim2.new(1, 0, 0, 30)
+status.Position = UDim2.new(0, 0, 0.72, 0)
+status.BackgroundTransparency = 1
+status.Text = "Loading..."
+status.TextColor3 = Color3.fromRGB(255, 190, 230)
+status.TextScaled = true
+status.Font = Enum.Font.Gotham
+status.Parent = frame
+
+local bar = Instance.new("Frame")
+bar.Size = UDim2.new(0.75, 0, 0, 9)
+bar.Position = UDim2.new(0.125, 0, 0.80, 0)
+bar.BackgroundColor3 = Color3.fromRGB(65, 25, 55)
+bar.Parent = frame
+
+local fill = Instance.new("Frame")
+fill.Size = UDim2.new(0.98, 0, 1, 0)
+fill.BackgroundColor3 = Color3.fromRGB(255, 70, 180)
+fill.Parent = bar
+
+local barCorner = Instance.new("UICorner")
+barCorner.CornerRadius = UDim.new(1, 0)
+barCorner.Parent = bar
+
+local fillCorner = Instance.new("UICorner")
+fillCorner.CornerRadius = UDim.new(1, 0)
+fillCorner.Parent = fill
+
+-- Subtle pink glow animation
+while gui.Parent do
+    TweenService:Create(
+        title,
+        TweenInfo.new(1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+        {TextColor3 = Color3.fromRGB(255, 170, 225)}
+    ):Play()
+    task.wait(1)
+    TweenService:Create(
+        title,
+        TweenInfo.new(1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut),
+        {TextColor3 = Color3.fromRGB(255, 90, 190)}
+    ):Play()
+    task.wait(1)
+end
